@@ -28,12 +28,14 @@ yourself, run this in Terminal after you have installed it:
 spctl --assess --type execute -vv /Applications/Packeterm.app
 ```
 
-It has to say `accepted`, `source=Notarized Developer ID` and the team `V4Y844QWYX`. `SHA256SUMS` has the hashes of the files, and the file
-that ends with `.cdx.json` is the software bill of materials (CycloneDX). With [GitHub's command line program](https://cli.github.com) you can check that a
-file is the published one, here for version 0.2:
+It has to say `accepted`, `source=Notarized Developer ID` and the team `V4Y844QWYX`.
+
+`SHA256SUMS` has the hashes of the other files. With all three in Downloads, this checks them:
 
 ```sh
-gh release verify-asset v0.2 ~/Downloads/Packeterm-0.2.dmg --repo BrianWGray/packeterm-downloads
+cd ~/Downloads && shasum -a 256 -c SHA256SUMS
 ```
+
+The file that ends with `.cdx.json` is the software bill of materials (CycloneDX).
 
 Packeterm is under the Apache License 2.0. The license and the notices of the software in it are inside the app.
